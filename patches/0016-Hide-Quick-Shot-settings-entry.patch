@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: NullCode1337 <nullcode@lineageos.org>
+Date: Thu, 31 Dec 2026 17:20:00 +0600
+Subject: [PATCH 16/16] Hide Quick Shot settings entry
+
+CameraCapturePreferenceFragment.startQuickShotSettingActivity() launches
+com.android.settings/.SubSettings (android:exported="false") targeting
+HyperOS-only com.android.settings.AodAndLockScreenSettings, crashing on
+AOSP/Evolution X. Skip adding pref_street_shot in
+addStreetShotPreference() and let hideCategoryIfGroupEmpty() hide the
+category without altering MyronLeica.N3(), which has other callers.
+
+---
+ .../settings/CameraCapturePreferenceFragment.smali              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/smali/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali b/smali/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali
+index ebe3937..d7403e2 100644
+--- a/smali/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali
++++ b/smali/com/android/camera/fragment/settings/CameraCapturePreferenceFragment.smali
+@@ -1125,7 +1125,7 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_0
++    goto :cond_0
+ 
+     const v1, 0x7f141365
+ 
